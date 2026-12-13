@@ -1,0 +1,5 @@
+numpy==1.26.4
+scipy==1.16.0
+galois==0.4.11
+cryptography>=43
+pytest>=8

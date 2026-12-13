@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+data/
+results/
+third_party/
+*.log
+*.jou
+.Xil/

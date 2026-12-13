@@ -1,0 +1,78 @@
+(* Real-or-random secrecy of the session key. *)
+free c: channel.
+
+type skey.
+type pkey.
+type rand.
+
+fun pk(skey): pkey.
+fun kemct(pkey, rand): bitstring.
+fun kemss(pkey, rand): bitstring.
+reduc forall s: skey, r: rand; kemdec(s, kemct(pk(s), r)) = kemss(pk(s), r).
+
+fun h(bitstring): bitstring.
+fun mac(bitstring, bitstring): bitstring.
+fun kmac(bitstring): bitstring.
+fun kkdf(bitstring): bitstring.
+fun kdf(bitstring, bitstring, bitstring, bitstring, bitstring): bitstring.
+fun khs(bitstring): bitstring.
+fun ksk(bitstring): bitstring.
+fun kc(bitstring): bitstring.
+
+fun senc(bitstring, bitstring): bitstring.
+reduc forall k: bitstring, m: bitstring; sdec(k, senc(k, m)) = m.
+fun aead(bitstring, bitstring, bitstring, bitstring): bitstring.
+reduc forall k: bitstring, n: bitstring, a: bitstring, m: bitstring; aopen(k, n, a, aead(k, n, a, m)) = m.
+
+const tagM1, tagM2, tagM4, nS2D, nD2S, aS2D, aD2S: bitstring.
+
+let Device(tid: bitstring, ra: bitstring, pkS: pkey) =
+  new dkE: skey;
+  new r1: rand;
+  new ri: bitstring;
+  let c1 = kemct(pkS, r1) in
+  let k1 = kemss(pkS, r1) in
+  let body = (tid, ri, pk(dkE), c1) in
+  out(c, (body, mac(kmac(ra), (tagM1, body))));
+  in(c, (rg: bitstring, c2: bitstring, encC: bitstring, tag2: bitstring));
+  if tag2 = mac(kmac(ra), (tagM2, h(body), rg, c2, encC)) then
+  let k2 = kemdec(dkE, c2) in
+  let tr = h((body, rg, c2)) in
+  let ks = kdf(k1, k2, kkdf(ra), (ri, rg), tr) in
+  let (cNext: bitstring, tidNext: bitstring) = aopen(khs(ks), nS2D, (tr, aS2D), encC) in
+  new raNext: bitstring;
+  out(c, aead(khs(ks), nD2S, (tr, aD2S), raNext));
+  in(c, tag4: bitstring);
+  if tag4 = mac(kc(ks), (tagM4, tr)) then
+  new rnd: bitstring;
+  out(c, choice[ksk(ks), rnd]).
+
+let Server(tid: bitstring, ra: bitstring, dkS: skey) =
+  in(c, ((=tid, ri: bitstring, ekE: pkey, c1: bitstring), tag1: bitstring));
+  let body = (tid, ri, ekE, c1) in
+  if tag1 = mac(kmac(ra), (tagM1, body)) then
+  let k1 = kemdec(dkS, c1) in
+  new r2: rand;
+  new rg: bitstring;
+  new cNext: bitstring;
+  new tidNext: bitstring;
+  let c2 = kemct(ekE, r2) in
+  let k2 = kemss(ekE, r2) in
+  let tr = h((body, rg, c2)) in
+  let ks = kdf(k1, k2, kkdf(ra), (ri, rg), tr) in
+  let encC = aead(khs(ks), nS2D, (tr, aS2D), (cNext, tidNext)) in
+  out(c, (rg, c2, encC, mac(kmac(ra), (tagM2, h(body), rg, c2, encC))));
+  in(c, encRa: bitstring);
+  let raNext = aopen(khs(ks), nD2S, (tr, aD2S), encRa) in
+  out(c, mac(kc(ks), (tagM4, tr))).
+
+process
+  new dkS: skey;
+  new ra: bitstring;
+  new tid: bitstring;
+  out(c, (pk(dkS), tid));
+  (
+    (!Device(tid, ra, pk(dkS)))
+  | (!Server(tid, ra, dkS))
+  | (phase 1; out(c, (dkS, ra)))
+  )

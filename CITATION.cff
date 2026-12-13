@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the article if you use this code."
+title: "PQ-HPUF-AKA: reference implementation"
+type: software
+license: GPL-3.0-only
+authors:
+  - name: "Mohan Reddy D"
+  - name: "Ambati Rami Reddy"
+  - name: "G Lakshminarayanan"
+  - name: "B Shameedha Begum"
+  - name: "Venkatesan C"
+preferred-citation:
+  type: article
+  title: "Post-Quantum Hybrid-PUF Key Agreement for Cloud-Connected Chips With a Neuromorphic Attack Sentinel"
+  journal: "IEEE Access"
+  year: 2026
+  authors:
+    - name: "Mohan Reddy D"
+    - name: "Ambati Rami Reddy"
+    - name: "G Lakshminarayanan"
+    - name: "B Shameedha Begum"
+    - name: "Venkatesan C"
