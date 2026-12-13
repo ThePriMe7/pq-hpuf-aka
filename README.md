@@ -82,11 +82,7 @@ Research code: not constant-time and not for production use.
 
 ## Copyright
 
-Copyright (C) 2026 Mohan Reddy D, Ambati Rami Reddy, G Lakshminarayanan, B Shameedha Begum and Venkatesan C.
-
-- Mohan Reddy D, G Lakshminarayanan: Department of Electronics and Communication Engineering, National Institute of Technology, Tiruchirappalli, India
-- Ambati Rami Reddy, B Shameedha Begum: Department of Computer Science and Engineering, National Institute of Technology, Tiruchirappalli, India
-- Venkatesan C: Vellore Institute of Technology, Chennai, India
+Copyright (C) 2026 Mohan Reddy D, Department of Electronics and Communication Engineering, National Institute of Technology, Tiruchirappalli, India.
 
 ## License and citation
 
