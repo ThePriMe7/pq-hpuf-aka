@@ -80,6 +80,14 @@ Board and register details: [`hardware/README.md`](hardware/README.md). The Nexy
 
 Research code: not constant-time and not for production use.
 
+## Copyright
+
+Copyright (C) 2026 Mohan Reddy D, Ambati Rami Reddy, G Lakshminarayanan, B Shameedha Begum and Venkatesan C.
+
+- Mohan Reddy D, G Lakshminarayanan: Department of Electronics and Communication Engineering, National Institute of Technology, Tiruchirappalli, India
+- Ambati Rami Reddy, B Shameedha Begum: Department of Computer Science and Engineering, National Institute of Technology, Tiruchirappalli, India
+- Venkatesan C: Vellore Institute of Technology, Chennai, India
+
 ## License and citation
 
 GPL-3.0 ([`LICENSE`](LICENSE), [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)). Please cite the article ([`CITATION.cff`](CITATION.cff)).
