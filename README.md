@@ -1,6 +1,6 @@
 # PQ-HPUF-AKA
 
-Code for **"Post-Quantum Hybrid-PUF Key Agreement for Cloud-Connected Chips With a Neuromorphic Attack Sentinel"**, *IEEE Access*, 2026.
+Code for **"Post-Quantum Hybrid-PUF Key Agreement for Cloud-Connected Chips With a Neuromorphic Attack Sentinel"**, *IEEE Access*, 2026, doi: [10.1109/ACCESS.2026.3764885](https://doi.org/10.1109/ACCESS.2026.3764885).
 
 Measurement data and logs: [10.5281/zenodo.24561557](https://doi.org/10.5281/zenodo.24561557)
 
